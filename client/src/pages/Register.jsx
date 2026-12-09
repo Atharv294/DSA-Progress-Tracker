@@ -1,186 +1,180 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { registerUser } from "../services/authService";
 
 function Register() {
 
-const navigate = useNavigate();
+    const navigate = useNavigate();
 
-const [name, setName] = useState("");
+    const [name, setName] = useState("");
 
-const [email, setEmail] = useState("");
+    const [email, setEmail] = useState("");
 
-const [password, setPassword] =
-    useState("");
+    const [password, setPassword] =
+        useState("");
 
-const [message, setMessage] =
-    useState("");
-
-
-const handleSubmit = async (e) => {
-
-    e.preventDefault();
-
-    setMessage(
-        "Creating account..."
-    );
-
-    try {
-
-        const data = await registerUser({
-            name,
-            email,
-            password
-        });
+    const [message, setMessage] =
+        useState("");
 
 
-        if (data.success) {
+    const handleSubmit = async (e) => {
+
+        e.preventDefault();
+
+        setMessage(
+            "Creating account..."
+        );
+
+        try {
+
+            const data = await registerUser({
+                name,
+                email,
+                password
+            });
+
+
+            if (data.success) {
+
+                setMessage(
+                    "Registration successful!"
+                );
+
+                setTimeout(() => {
+
+                    navigate("/login");
+
+                }, 800);
+
+            } 
+            else {
+
+                setMessage(
+                    data.message ||
+                    "Registration failed"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
 
             setMessage(
-                "Registration successful!"
-            );
-
-            setTimeout(() => {
-
-                navigate("/login");
-
-            }, 800);
-
-        } else {
-
-            setMessage(
-                data.message ||
-                "Registration failed"
+                "Unable to connect to server"
             );
 
         }
 
-    } catch (error) {
-
-        console.error(error);
-
-        setMessage(
-            "Unable to connect to server"
-        );
-
-    }
-
-};
+    };
 
 
-return (
+    return (
 
-    <div className="auth-page">
+        <div className="auth-page">
 
-        <div className="auth-container">
+            <div className="auth-container">
 
-            <h1>
-                Create Account
-            </h1>
+                <h1>
+                    Create Account
+                </h1>
 
-            <p>
-                Start tracking your DSA progress.
-            </p>
+                <p>
+                    Start tracking your DSA progress.
+                </p>
 
+                {message && (
 
-            {message && (
+                    <div className="form-message">
 
-                <div className="form-message">
+                        {message}
 
-                    {message}
+                    </div>
 
-                </div>
+                )}
 
-            )}
-
-
-            <form
-                onSubmit={handleSubmit}
-            >
-
-                <label>
-                    Name
-                </label>
-
-                <input
-                    type="text"
-                    placeholder="Enter your name"
-                    value={name}
-                    onChange={(e) =>
-                        setName(
-                            e.target.value
-                        )
-                    }
-                    required
-                />
-
-
-                <label>
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) =>
-                        setEmail(
-                            e.target.value
-                        )
-                    }
-                    required
-                />
-
-
-                <label>
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) =>
-                        setPassword(
-                            e.target.value
-                        )
-                    }
-                    required
-                />
-
-
-                <button
-                    type="submit"
+                <form
+                    onSubmit={handleSubmit}
                 >
-                    Register
-                </button>
 
-            </form>
+                    <label>
+                        Name
+                    </label>
 
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                        value={name}
+                        onChange={(e) =>
+                            setName(
+                                e.target.value
+                            )
+                        }
+                        required
+                    />
 
-            <p>
+                    <label>
+                        Email
+                    </label>
 
-                Already have an account?
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
+                        value={email}
+                        onChange={(e) =>
+                            setEmail(
+                                e.target.value
+                            )
+                        }
+                        required
+                    />
 
-                {" "}
+                    <label>
+                        Password
+                    </label>
 
-                <button
-                    type="button"
-                    onClick={() =>
-                        navigate("/login")
-                    }
-                >
-                    Login
-                </button>
+                    <input
+                        type="password"
+                        placeholder="Enter your password"
+                        value={password}
+                        onChange={(e) =>
+                            setPassword(
+                                e.target.value
+                            )
+                        }
+                        required
+                    />
 
-            </p>
+                    <button
+                        type="submit"
+                    >
+                        Register
+                    </button>
+
+                </form>
+
+                <p>
+
+                    Already have an account?
+
+                    {" "}
+
+                    <button
+                        type="button"
+                        onClick={() =>
+                            navigate("/login")
+                        }
+                    >
+                        Login
+                    </button>
+
+                </p>
+
+            </div>
 
         </div>
 
-    </div>
-
-);
+    );
 
 }
 
